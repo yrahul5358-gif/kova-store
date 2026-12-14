@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart — KOVA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar py-2 text-center px-3">
+    <span>Free standard shipping on orders over <strong>$75</strong> · Use code <strong>KOVA10</strong> or <strong>WELCOME15</strong></span>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky-top kova-navbar">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Primary navigation">
+      <div class="container">
+        <a class="kova-brand me-4" href="index.html">KOVA<span>.</span></a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <a href="cart.html" class="btn btn-cart-nav" aria-label="View shopping cart">
+            <i class="bi bi-bag"></i>
+            <span class="d-none d-sm-inline">Cart</span>
+            <span class="cart-badge" data-cart-badge>0</span>
+          </a>
+          <button
+            class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#kovaCartNav"
+            aria-controls="kovaCartNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2 mt-3 mt-lg-0" id="kovaCartNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
+            <li class="nav-item">
+              <a class="nav-link kova-nav-link" href="index.html">Shop All</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link kova-nav-link" href="index.html?category=Audio%20%26%20Tech">Audio &amp; Tech</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link kova-nav-link" href="index.html?category=Home%20%26%20Living">Home &amp; Living</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link kova-nav-link" href="index.html?category=Everyday%20Carry">Everyday Carry</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link kova-nav-link" href="index.html?category=Apparel">Apparel</a>
+            </li>
+          </ul>
+
+          <form id="searchForm" class="search-wrapper my-2 my-lg-0 me-lg-3" role="search">
+            <i class="bi bi-search search-icon"></i>
+            <input
+              id="searchInput"
+              class="form-control"
+              type="search"
+              placeholder="Search products..."
+              aria-label="Search products"
+            />
+          </form>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4 py-md-5">
+    <!-- Breadcrumb & Header -->
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none text-muted">Home</a></li>
+        <li class="breadcrumb-item active text-dark fw-semibold" aria-current="page">Shopping Cart</li>
+      </ol>
+    </nav>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <h1 class="h2 fw-bold mb-1">Your Shopping Cart</h1>
+        <p id="cartItemCountLabel" class="text-muted small mb-0">0 items</p>
+      </div>
+      <a href="index.html" class="btn btn-outline-dark rounded-pill px-4 btn-sm fw-semibold">
+        <i class="bi bi-arrow-left me-1"></i> Continue Shopping
+      </a>
+    </div>
+
+    <!-- Empty Cart State -->
+    <div id="cartEmptyState" class="cart-panel text-center py-5 px-3 d-none">
+      <div class="display-4 text-muted mb-3"><i class="bi bi-bag"></i></div>
+      <h2 class="h4 fw-bold mb-2">Your cart is currently empty</h2>
+      <p class="text-muted mb-4">Looks like you haven't added any essentials yet. Explore our collection to get started.</p>
+      <a href="index.html" class="btn btn-kova-primary">
+        Browse Products <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+
+    <!-- Cart Content -->
+    <div id="cartContent" class="row g-4">
+      <!-- Left Column: Items -->
+      <div class="col-lg-8">
+        <!-- Free Shipping Progress -->
+        <div class="cart-panel p-3 px-4 mb-3">
+          <div id="shippingProgressText" class="small mb-2"></div>
+          <div class="shipping-progress-bar">
+            <div id="shippingProgressFill" class="shipping-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="cart-panel overflow-hidden">
+          <div id="cartItemsList"></div>
+          <div class="p-3 px-4 bg-light d-flex justify-content-between align-items-center">
+            <span class="small text-muted">30-day free returns &amp; 2-year warranty included</span>
+            <button id="clearCartBtn" type="button" class="btn btn-link btn-sm text-muted text-decoration-none">
+              Clear Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Order Summary -->
+      <div class="col-lg-4">
+        <div class="cart-panel p-4 summary-sticky">
+          <h2 class="h5 fw-bold mb-3">Order Summary</h2>
+
+          <!-- Promo Code -->
+          <form id="promoForm" class="mb-3">
+            <label for="promoInput" class="form-label small fw-semibold">Promo Code</label>
+            <div class="input-group input-group-sm">
+              <input
+                id="promoInput"
+                type="text"
+                class="form-control rounded-start-pill px-3"
+                placeholder="Try KOVA10 or WELCOME15"
+              />
+              <button type="submit" class="btn btn-dark rounded-end-pill px-3 fw-semibold">Apply</button>
+            </div>
+            <div id="promoFeedback" class="small mt-2"></div>
+            <div id="appliedPromoBadge" class="d-none mt-2">
+              <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2">
+                <span id="appliedPromoText"></span>
+                <button id="removePromoBtn" type="button" class="btn-close" style="font-size: 0.6rem;" aria-label="Remove promo code"></button>
+              </span>
+            </div>
+          </form>
+
+          <!-- Shipping Options -->
+          <div class="mb-3 pb-3 border-bottom">
+            <div class="small fw-semibold mb-2">Shipping Method</div>
+            <div class="form-check small mb-1 d-flex justify-content-between align-items-center">
+              <div>
+                <input class="form-check-input" type="radio" name="shippingMethod" id="shipStandard" value="standard" checked />
+                <label class="form-check-label" for="shipStandard">Standard (3–5 days)</label>
+              </div>
+              <span id="standardShippingPrice" class="fw-semibold">Free</span>
+            </div>
+            <div class="form-check small d-flex justify-content-between align-items-center">
+              <div>
+                <input class="form-check-input" type="radio" name="shippingMethod" id="shipExpress" value="express" />
+                <label class="form-check-label" for="shipExpress">Express (2-Day)</label>
+              </div>
+              <span class="fw-semibold">$15.00</span>
+            </div>
+          </div>
+
+          <!-- Totals -->
+          <div class="d-grid gap-2 small mb-3">
+            <div class="d-flex justify-content-between">
+              <span class="text-muted">Subtotal</span>
+              <span id="summarySubtotal" class="fw-semibold">$0.00</span>
+            </div>
+            <div id="summaryDiscountRow" class="d-flex justify-content-between text-success d-none">
+              <span id="summaryDiscountLabel">Discount</span>
+              <span id="summaryDiscount" class="fw-semibold">-$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="text-muted">Shipping</span>
+              <span id="summaryShipping" class="fw-semibold">Free</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="text-muted">Estimated Tax (8%)</span>
+              <span id="summaryTax" class="fw-semibold">$0.00</span>
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="d-flex justify-content-between align-items-baseline mb-4">
+            <span class="fw-bold fs-6">Total</span>
+            <span id="summaryTotal" class="fw-bold fs-4">$0.00</span>
+          </div>
+
+          <button id="checkoutBtn" type="button" class="btn btn-kova-primary w-100 py-2">
+            Proceed to Checkout <i class="bi bi-lock-fill ms-1"></i>
+          </button>
+
+          <div class="d-flex flex-wrap justify-content-center gap-1 mt-3">
+            <span class="payment-badge-pill"><i class="bi bi-credit-card"></i> Card</span>
+            <span class="payment-badge-pill"><i class="bi bi-phone"></i> Online Pay</span>
+            <span class="payment-badge-pill"><i class="bi bi-bank"></i> Online Banking</span>
+            <span class="payment-badge-pill"><i class="bi bi-cash-coin"></i> COD</span>
+          </div>
+
+          <p class="text-center text-muted small mt-2 mb-0">
+            <i class="bi bi-shield-lock me-1"></i> Simulated checkout for demo purposes
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Checkout Modal -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <h2 id="checkoutModalLabel" class="modal-title h5 fw-bold">Checkout &amp; Payment Mode</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="checkoutStepForm">
+            <div class="d-flex justify-content-between align-items-center bg-light rounded-3 px-3 py-2 mb-3">
+              <span class="small text-muted fw-medium">Order Total</span>
+              <strong id="checkoutTotalPreview" class="text-dark fs-5">$0.00</strong>
+            </div>
+
+            <form id="checkoutForm" class="d-grid gap-3">
+              <!-- Customer & Delivery Details -->
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Full Name</label>
+                  <input id="chkName" type="text" class="form-control" placeholder="Alex Rivera" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Email Address</label>
+                  <input id="chkEmail" type="email" class="form-control" placeholder="alex@example.com" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-semibold">Shipping Address</label>
+                  <input id="chkAddress" type="text" class="form-control" placeholder="742 Evergreen Terrace, San Francisco, CA" required />
+                </div>
+              </div>
+
+              <!-- Payment Mode Selection -->
+              <div>
+                <div class="form-label small fw-semibold mb-2">Select Payment Mode</div>
+                <div class="payment-mode-grid" id="paymentModeGrid">
+                  <label class="payment-mode-card active" data-payment-card="card">
+                    <input type="radio" name="paymentMode" value="card" checked />
+                    <span class="payment-mode-icon"><i class="bi bi-credit-card-2-front"></i></span>
+                    <span>
+                      <span class="d-block fw-bold small">Credit / Debit Card</span>
+                      <span class="d-block text-muted" style="font-size: 0.72rem;">Visa, Mastercard, RuPay</span>
+                    </span>
+                  </label>
+
+                  <label class="payment-mode-card" data-payment-card="online-pay">
+                    <input type="radio" name="paymentMode" value="online-pay" />
+                    <span class="payment-mode-icon"><i class="bi bi-qr-code-scan"></i></span>
+                    <span>
+                      <span class="d-block fw-bold small">Online Pay / UPI</span>
+                      <span class="d-block text-muted" style="font-size: 0.72rem;">UPI, Google Pay, Apple Pay</span>
+                    </span>
+                  </label>
+
+                  <label class="payment-mode-card" data-payment-card="netbanking">
+                    <input type="radio" name="paymentMode" value="netbanking" />
+                    <span class="payment-mode-icon"><i class="bi bi-bank"></i></span>
+                    <span>
+                      <span class="d-block fw-bold small">Online Banking</span>
+                      <span class="d-block text-muted" style="font-size: 0.72rem;">Direct bank transfer</span>
+                    </span>
+                  </label>
+
+                  <label class="payment-mode-card" data-payment-card="cod">
+                    <input type="radio" name="paymentMode" value="cod" />
+                    <span class="payment-mode-icon"><i class="bi bi-cash-stack"></i></span>
+                    <span>
+                      <span class="d-block fw-bold small">Cash on Delivery</span>
+                      <span class="d-block text-muted" style="font-size: 0.72rem;">Pay at your doorstep</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Card Details Panel -->
+              <div id="panelCard" class="payment-panel">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small fw-bold">Card Details</span>
+                  <span id="cardBrandBadge" class="badge bg-white text-dark border small">Card</span>
+                </div>
+                <div class="row g-2">
+                  <div class="col-12">
+                    <label class="form-label small text-muted mb-1">Card Number</label>
+                    <input id="cardNumber" type="text" inputmode="numeric" maxlength="19" class="form-control form-control-sm" placeholder="4532 8910 2345 6789" required />
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label small text-muted mb-1">Expiry (MM/YY)</label>
+                    <input id="cardExpiry" type="text" inputmode="numeric" maxlength="5" class="form-control form-control-sm" placeholder="08/29" required />
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label small text-muted mb-1">CVV</label>
+                    <input id="cardCvv" type="password" inputmode="numeric" maxlength="4" class="form-control form-control-sm" placeholder="123" required />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Online Pay / UPI Panel -->
+              <div id="panelOnlinePay" class="payment-panel d-none">
+                <div class="small fw-bold mb-2">Choose Online Pay Provider</div>
+                <div class="d-flex flex-wrap gap-2 mb-3" id="walletOptions">
+                  <button type="button" class="wallet-pill active" data-wallet="UPI ID">UPI ID</button>
+                  <button type="button" class="wallet-pill" data-wallet="Google Pay">Google Pay</button>
+                  <button type="button" class="wallet-pill" data-wallet="Apple Pay">Apple Pay</button>
+                  <button type="button" class="wallet-pill" data-wallet="PayPal">PayPal</button>
+                </div>
+                <label id="onlinePayLabel" class="form-label small text-muted mb-1">Enter UPI ID or Wallet Handle</label>
+                <input id="onlinePayHandle" type="text" class="form-control form-control-sm" placeholder="alex@okaxis" />
+              </div>
+
+              <!-- Online Banking Panel -->
+              <div id="panelNetbanking" class="payment-panel d-none">
+                <div class="small fw-bold mb-2">Select Your Bank</div>
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <label class="form-label small text-muted mb-1">Bank Name</label>
+                    <select id="bankSelect" class="form-select form-select-sm">
+                      <option value="">Choose a bank...</option>
+                      <option value="HDFC Bank">HDFC Bank</option>
+                      <option value="ICICI Bank">ICICI Bank</option>
+                      <option value="State Bank of India">State Bank of India (SBI)</option>
+                      <option value="Chase Bank">Chase Bank</option>
+                      <option value="Bank of America">Bank of America</option>
+                      <option value="HSBC">HSBC</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small text-muted mb-1">Account Holder / User ID</label>
+                    <input id="bankUserId" type="text" class="form-control form-control-sm" placeholder="Customer ID or Name" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cash on Delivery Panel -->
+              <div id="panelCod" class="payment-panel d-none">
+                <div class="d-flex align-items-start gap-2 small">
+                  <i class="bi bi-info-circle-fill text-primary mt-1"></i>
+                  <div>
+                    <strong>Pay on Delivery:</strong> You can pay via cash, UPI QR, or card terminal when your package arrives. No extra convenience fee.
+                  </div>
+                </div>
+              </div>
+
+              <div id="checkoutError" class="text-danger small d-none"></div>
+
+              <button id="placeOrderBtn" type="submit" class="btn btn-kova-primary w-100 mt-1">
+                Pay &amp; Place Demo Order
+              </button>
+            </form>
+          </div>
+
+          <div id="checkoutStepSuccess" class="text-center py-3 d-none">
+            <div class="display-4 text-success mb-2"><i class="bi bi-check-circle-fill"></i></div>
+            <h3 class="h4 fw-bold mb-2">Order Confirmed!</h3>
+            <p class="text-muted small mb-2">
+              Thank you for shopping with KOVA. Your demo order
+              <strong id="orderNumberText" class="text-dark"></strong> has been placed.
+            </p>
+            <div id="orderPaymentSummary" class="badge bg-light text-dark border rounded-pill px-3 py-2 mb-4"></div>
+            <div>
+              <a href="index.html" class="btn btn-dark rounded-pill px-4">Back to Storefront</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="kovaToast" class="toast kova-toast bg-white" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex align-items-center justify-content-between p-3 gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-info-circle-fill text-primary fs-5"></i>
+          <span id="kovaToastBody" class="small fw-semibold text-dark">Updated cart</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="kova-footer py-4">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center small text-secondary gap-2">
+      <span>&copy; 2026 KOVA Studio Goods. Demo storefront.</span>
+      <a href="index.html">Return to Storefront</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
