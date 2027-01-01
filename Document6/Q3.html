@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .container{
+        border: 2px solid black;
+        padding: 20px;
+
+    }
+
+    .navbar{
+        border: 2px solid black;
+        padding: 15px 25px;
+        background-size: cover;
+        background-position: center;
+        background-image: url("banner.jpg");
+        border-radius: 10px;
+        color: white;
+        text-align: left;
+
+    }
+    .navbar p{
+        color: grey;
+    }
+
+    .form{
+        /* border: 2px solid grey; */
+        flex: 1;
+        padding: 20px;
+        background-color: white;
+        border-radius: 10px;
+        gap: 15px;
+        margin: auto;
+
+    }
+
+    
+
+    .row1{
+        display: flex;
+        gap: 20px;
+
+    }
+    .feild{
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .row2{
+        display: flex;
+        gap: 20px;
+    }
+    
+    .row3{
+        display: flex;
+        gap: 20px;
+    }
+
+   .row4{
+        display: flex;
+        gap: 20px;
+   }
+
+   button{
+    width: 100%;
+    color: white;
+    background-color: blueviolet;
+    border-radius: 6px;
+    padding: 10px;
+
+
+   }
+   .feild {
+    flex: 1;
+    min-width: 0;
+}
+
+.feild input,
+.feild select {
+    width: 100%;
+    box-sizing: border-box;
+}
+.feild seventy{
+    display:flex;
+    align-items: center;
+    gap: 10px;
+
+}
+
+</style>
+<body>
+    <div class="container">
+        <div class="navbar">
+           
+               <h2>Creator Studio &mdash; Profile Setup</h2>
+               <p>8 Native HTML 5 Input Types for Clean Mobile Keyboards & Pickers</p>
+        </div>
+
+        <div class="form">
+            <form>
+                <div class="row1">
+
+                    <div class="feild">
+                        <label>Email</label>
+                        <input type="email" placeholder="rahul@Studio.in"><br>
+                    </div>
+
+                    <div class="feild">
+                        <label>Portfolio URL</label>
+                        <input type="url" placeholder="https://rahul.design">
+                    </div>
+                </div>
+
+               <div class="row2">
+                    <div class="feild">
+                        <label>Age</label>
+                        <input type="number" placeholder="23">
+                    </div>
+
+                    <div class="feild">
+                        <label>Audio volume</label>
+                        <input type="range" min="0" max="100" value="70">
+                        <output class="seventy">70%</output>
+                    </div>
+               </div>
+
+                     <div class="row3">
+
+                        <div class="feild">
+                            <label>Accent Colour</label>
+                            <input type="color" value="#7c3aed">
+                        </div>
+
+                        <div class="feild">
+                            <label>Launch Date</label>
+                            <input type="date" value="2026-12-20"><br>
+                        </div>
+                    </div>
+
+                    <div class="row4">
+                        <div class="feild">
+                            <label>Live Stream Time</label>
+                            <input type="time" value="19:30">
+
+                        </div>
+
+                        <div class="feild">
+                            <label>Avatar Image</label>
+                            <input type="file" accept=".jpg, .jpeg, .png, .webp"><br>
+                        </div>
+                    </div>
+
+                    <div class="button">
+                        <button type="submit">Save Creator Profile</button>
+                    </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

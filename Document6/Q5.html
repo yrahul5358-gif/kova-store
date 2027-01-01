@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        box-sizing: border-box;
+    }
+
+    body{
+        margin: 0;
+    }
+    .container{
+        border: 2px solid grey;
+        border-radius: 10px;
+        width: 100%;
+    }
+    
+    .navbar{
+        border: 2px solid black;
+        background-image: url(chair.jpg);
+        background-repeat: no-repeat;
+        background-position: center -780px;
+        background-size: 100%;
+        color: white;
+        padding: 10px 40px;
+        width: 100%;
+    }
+
+    form{
+        width: 100%;
+        padding: 25px;
+        margin: 30 0;
+        background-color: whitesmoke;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        
+    }
+
+    label{
+        display: block;
+        /* color: white; */
+        margin-bottom: 8px;
+        font-size: 16px;
+    }
+
+    input{
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 14px;
+        background-color: #e0feeb;
+        border-radius: 4px solid green;
+    }
+
+    button{
+        width: 100%;
+        padding: 12px;
+        background-color: green;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+
+    }
+
+    button:hover {
+    background-color: #1d4ed8;
+        }
+
+     /* input:valid {
+    border: 2px solid #16a34a;
+    background-color: #f0fdf4;
+} */
+
+    form input {
+    border: 3px solid green !important;
+    outline: none;
+        }
+
+       label{
+        display: block;
+        margin-bottom: 8px;
+        font-size: 16px;
+       }
+</style>
+<body>
+    <div class="container">
+        <div class="navbar">
+           <h1>Skyway Express Web Check-In</h1>
+           <p>passenger check in portal</p>
+        </div>
+
+        <form action="/checkin" method="POST">
+            <label for="bcode">Booking Code * </label>
+            <input id="bcode"
+                    name="booking_code"
+                    type="text"
+                    required
+                     pattern="^[A-Z]{3}-\d{4}$"
+                     placeholder="DEL-4831"
+                     title="Enter 3 uppercase letters, hyphen, and 4 digits(e.g,DEL-4821)">
+
+            <label for="phone">Mobile Number *</label>
+            <input id="phone" name="mobile" type="tel" required pattern="^(\+91-)?[6-9]\d{9}$"
+            placeholder="+91-9898989898" title=" Enter  +91-prefix followed by 10 digits starting with 6-9">
+
+            <label for="passenger">Passenger Handle * </label>
+            <input type="text"
+                   id="handle"
+                   name="username"
+                   required
+                   placeholder="aarav_dev99"
+                   pattern="^[A-Za-z]\w+[0-9]*$"
+                   title="Starts with a letter followed by word characters and optional digits">
+
+            <button type="submit">Verify & Check In</button>
+        </form>
+    </div>
+    
+</body>
+</html>

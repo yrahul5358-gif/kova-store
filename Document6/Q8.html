@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+
+    .container{
+        border: 2px solid #ec4899;
+        border-radius: 15px;
+        padding: 25px;
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+        background-color: #fffafa;
+        box-sizing: border-box;
+    }
+
+    .top-section{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .card img{
+        border: 2px solid black;
+        border-radius: 10%;
+        width: 300px;
+        height: 300px;
+    }
+
+    .card2{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border: 2px solid grey;
+        border-radius: 10px;
+        width: 280px;
+        height: 80px;
+        padding: 10px;
+        margin-top: 0;
+        background-color: whitesmoke;
+        gap: 5px;
+    }
+
+    .card2 button{
+        display: block;
+        width: 90%;
+        border: 2px solid grey;
+        border-radius: 6px;
+        box-sizing: border-box;
+        background-color: white;
+        padding: 8px;
+
+    }
+
+   .card2 button.three{
+        background-color: blue;
+        color: white;
+        padding: 10px;
+   }
+
+   .form{
+      flex: 1;
+      min-width: 0;
+      padding: 20px;
+      margin-top: 0;
+      border-radius: 12px;
+      box-sizing: border-box;
+      
+   }
+   
+   form h1{
+      color: #be185d;
+      text-align: center;
+   }
+   label{
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+
+   }
+
+    form input{
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid grey;
+        border-radius: 6px;
+        box-sizing: border-box;
+    }
+
+    input[readonly]{
+        border: 2px dashed green;
+        background-color: #f0fdf4;
+    }
+
+    input:disabled{
+        background-color: #e5e7eb;
+        color: #6b7280;
+        cursor: not-allowed;
+    }
+
+    form button{
+        width: 100%;
+        background-color: #ec4899;
+        border: 2px solid #ec4899;
+        color: white;
+        font-size: bold;
+        font-size: 16px;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    form button:hover{
+        background-color:  #be185d;
+    }
+</style>
+<body>
+   <div class="container">
+          <div class="top-section">
+        <div class="card">
+            <img src="julee-juu-avqR8MTUA3g-unsplash.jpg">
+              <h2>Retro Pink Winter Edition</h2>
+              <h2>Rs. 1,499</h2>
+        </div>
+
+        <div class="card2">
+            <button>PINK10</button>
+            <button class="three">Check Promo</button>
+        </div>
+    </div>
+
+             <div class="form">
+            <form>
+                <h1>Order Summary & Payload Fix</h1>
+                <label for="sku">Item SKU</label>
+                <input 
+                       name="item_sku"
+                       type="text"
+                       value="SRU-PINK-2026"
+                       readonly>
+
+                <label for="total">Order Total (INR)</label>
+                <input id="total"
+                        name="order_total"
+                        type="number"
+                        value="1499"
+                        readonly>
+
+                <label for="wrap">Git Wrap Add-on</label>
+                <input id="wrap"
+                       name="gift_wrap"
+                       type="text"
+                       value="Velvet Box &dash;Out of Stock"
+                       disabled>
+
+                <button type="submit">Place Order(POST)</button>
+            </form>
+        </div>
+   </div>
+</body>
+</html>

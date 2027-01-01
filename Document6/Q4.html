@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .container{
+        border: 2px solid black;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 10px;
+        background-color: #0f172a;
+        padding: 20px;
+    }
+
+    .card1{
+        border: 2px solid grey;
+        border-radius: 15px;
+        background-color: #1e293b;
+        color: white;
+        padding: 10px;
+        width: 100%;
+        box-sizing: border-box;
+
+    }
+
+    .card1 p{
+        color: grey;
+        font-size: 18px;
+    }
+
+    .card2{
+        border: 2px solid grey;
+        background-color: #1e293b;
+        color: white;
+        padding: 15px;
+        width: 100%;
+        min-height: 180px;
+        box-sizing: border-box;
+        border-radius: 10px;
+
+    }
+
+    .card2 span{
+        background-color: green;
+        border-radius: 6px;
+        padding: 4px;
+    }
+
+    .card3{
+        border: 2px solid grey;
+        background-color: #1e293b;
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-sizing: border-box;
+        width: 100%;
+
+    }
+
+    .card3 span{
+        background-color: rgb(165, 42, 42);
+        border-radius: 6px;
+        padding: 4px;
+    }
+    .card2 input,
+    .card3 input {
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #0f172a;
+            border: 2px solid grey;
+            border-radius: 5px;
+            padding: 5px;
+                }
+
+                .card2 button,
+                .card3 button {
+                    width: 100%;
+                    box-sizing: border-box;
+                    background-color: #0f172a;
+                    color: rgb(39, 39, 225);
+                    padding: 4px;
+                }
+    .card4{
+        width: 100%;
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #1e293b;
+        color: white;
+    }
+
+    th,td{
+         padding: 12px;
+         text-align: left;
+         border-bottom: 1px solid #475569;
+    }
+
+    th{
+        background-color: #334155;
+    }
+
+    .one{
+        background-color: green;
+        border-radius: 3px;
+        padding: 4px;
+    }
+
+    .two{
+        background-color: brown;
+        border-radius: 3px;
+        padding: 4px;
+    }
+
+    .three{
+        background-color: darkred;
+        border-radius: 3px;
+        padding: 4px;
+    }
+
+    .forms{
+        display: flex;
+        gap: 15px;
+        align-items: stretch;
+        width: 100%;
+    }
+</style>
+<body>
+    <div class="container">
+        <div class="card1">
+            <h2>API & Form Validation Diagnostic Sheet</h2>
+            <p>Comparing Native Browser Checks vs novalidate Server Testing & Serialized Payloads</p>
+        </div>
+
+   
+        <div class="forms">
+
+        <div class="card2">
+        <span>Form A: Native Validation</span><br><br>
+        <form action="/api/signup" method="POST">
+            <label>Client-Validation Signup</label><br><br>
+            <input id="a-email" type="email" name="email" placeholder="rahul@34gmail.com" required><br><br>
+            <input id="a-name" type="text" name="role" placeholder="student" required><br><br>
+            <button>Submit Validated</button>
+        </form>
+    </div>
+
+    <div class="card3">
+        <span>Form B: nonvalidate Enabled</span><br><br>
+        <form action="/api/signup" method="POST" novalidate>
+              <label>Server-Error Test Form</label><br><br>
+             <input id="a-emai" type="email" name="email" placeholder="bypass browse" required><br><br>
+             <input id="a-nam" type="text" name="role" placeholder="invalid required"><br><br>
+             <button>Bypass Browser & Test API</button>
+        </form>
+    </div>
+        </div>
+
+   <div class="card4">
+         <table>
+            <tr>
+                <th>Status</th>
+                <th>Meaning</th>
+                <th>When form Submissions Trigger it</th>
+            </tr>
+
+            <tr>
+                <td><span class="one">200 OK</span></td>
+                <td>Request Succeded</td>
+                <td>All named fields present & accepted by server</td>
+            </tr>
+
+            <tr>
+                <td><span class="two">400 Bad Request</span></td>
+                <td>Malformed Request</td>
+                <td>Missing required field or broken syntax in payload</td>
+            </tr>
+
+            <tr>
+                <td><span class="three">422 Unprocessable</span></td>
+                <td>Validation Failed</td>
+                <td>Syntax valid,but field value fails bussines rules</td>
+            </tr>
+         </table>
+   </div>
+
+
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            margin: 0;
+            padding: 30px;
+            background-color: aliceblue;
+            font-family: sans-serif,Arial;
+        }
+
+        .container{
+            max-width: 1280px;
+            margin: 0;
+            padding: 25px;
+            border: 2px solid black;
+            border-radius: 15px;
+        }
+
+        .navbar{
+            background-color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .banner{
+            background-color: grey;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+
+        }
+        .banner h1{
+            font-size: 32px;
+        }
+        .cards{
+            display: flex;
+            gap: 25px;
+        }
+
+        .form, .form2{
+            flex: 1;
+            background: white;
+            border: 2px solid black;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        input{
+              width: 100%;
+              padding: 15px;
+              margin: 10px 0;
+              border: 2px solid #d1d5db;
+              border-radius: 10px;
+              font-size: 16px;
+        }
+
+        button {
+                background-color: #2563eb;
+                color: white;
+                border: none;
+                border-radius: 10px;
+                padding: 15px;
+                width: 100%;
+                font-size: 16px;
+                cursor: pointer;
+                    }
+
+        .button2 {
+            background-color: #087f72;
+        }
+    </style>
+<body>
+    <div class="container">
+          <div class="navbar">
+      <img src="ikaia-pal-uPQZSHsEJhE-unsplash.jpg" width="600" height="100px">
+       <h1>SkyWay Portal &mdash; Flight Lookup & Seat Hold</h1>
+        <p>Public searches use GET (bookmarkable URL) • Private bookings use POST (request body)</p>
+     </div> 
+
+
+   <div class="cards">
+    
+         <div class="form">
+        <form>
+            <h1>Flight Search</h1>
+            <label>Destination</label><br>
+            <input type="text" placeholder="Goa(GOI)"><br><br>
+            <button>Search Flights</button><br>
+        </form>
+    </div>
+
+    <div class="form2">
+        <h1>Quick Seat Booking</h1><br><br>
+        <label>Passenger Name</label><br><br>
+        <input type="text" placeholder="Arav Sharma"><br><br>
+        <button class="button2">Confirm booking</button><br><br>
+    </div>
+
+   </div>
+    </div>
+</body>
+</html>

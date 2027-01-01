@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+
+    * {
+    box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+
+    .container{
+        border: 2px solid black;
+        position: relative;
+        box-sizing: border-box;
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .navbar{
+        background-image: url(sparklight.jpg);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        color: darkgoldenrod;
+        padding: 20px 260px 20px 20px;
+        margin: 10px;
+        position: relative;  
+        min-height: 100px;
+        border-radius: 15px;
+        overflow: hidden;
+        width: 100%;
+        
+        }
+
+    .img{
+        position: absolute;
+        top: 0;
+        right: 0;
+        margin: 0;
+
+    }
+
+     .img img {
+                display: block;
+                width: 230px;
+                height: 200px;
+                object-fit: cover;
+            }
+
+
+    form{
+        /* border: 2px solid grey; */
+        width: 100%;
+        max-width: 100%;
+        padding: 25;
+        margin: 30px auto;
+        background-color: #fffaf0;       
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        box-sizing: border-box; 
+
+    }
+
+    fieldset{
+        border: 2px solid #d4a017;
+        border-radius: 10px;
+        padding: 25px;
+        box-sizing: border-box;
+    }
+
+    legend{
+        font-size: 20px;
+        font-weight: bold;
+        padding: 0 10px;
+        color: darkgoldenrod;
+    }
+
+    label{
+        display: block;
+        margin-bottom: 8px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    input{
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 12px;
+        border: 3px solid green;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 15px;
+        background-color: rgb(202, 249, 202);
+    }
+
+    small{
+        display: block;
+        color: #64748b;
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    input:valid{
+        border: 2px solid #16a34a;
+        background-color: #16a34a;
+
+    }
+
+    button{
+        width: 100%;
+        background-color: darkgoldenrod;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        padding: 13px;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+     
+     button:hover {
+                background-color: #9a6700;
+            }
+</style>
+<body>
+    <div class="container">
+        <div class="navbar">
+      <h1>Utsav 2026 &mdash; Pass Registration</h1>
+      <p>Accessible Multi-feild Regex Suite (Ticket ID,PIN & Social Handle)</p>
+      <div class="img">
+        <img src="rubenstein-rebello-qOgRn1DC8ks-unsplash.jpg">
+      </div>
+        </div>
+
+        <div class="form">
+            <form>
+                <fieldset>
+
+                <legend>Attendence Verification Details</legend>
+                <label for="Ticket">Festival Ticket ID *</label>
+                <input id="Ticket" name="ticket_id" type="text" required pattern="^FEST-2026-\d{3}$" title="Enter FEST-2026- followed by 3 digits" placeholder="FEST-2026-482">
+                <small id="tickect_hint">Hint (ticket-hint): FEST-2026 + 3 digits</small>
+
+                <label>Postal PIN Code *</label>
+                <input id="pin" name="pin_code" type="text" required pattern="[1-9]\d{5}$" inputmode="numeric" title="Enter a 6-digit PIN code that does not start with 0 " placeholder="202020">
+                <small id="Pin_hint">Hint (handle-hint): Starts with @ followed by 3-15 letters,numbers, or underscores</small>
+
+
+                <label for="social">Instagram/Campus Handle *</label>
+                <input id="social_handle" type="text" required   pattern="^@[A-Za-z0-9_]{3,15}$" arial-describedby="handle-hint" title="start with @ followed by 3-5 letter,number or underscores" placeholder="@rahul_cs26"  >
+                <small id="handle-hint">
+                     Starts with @ followed by 3–15 letters, numbers, or underscores
+                                </small>
+                </fieldset>
+            <button type="submit">Activate Festival Pass</button>
+            </form>
+
+        </div>
+    </div>
+</body>
+</html>

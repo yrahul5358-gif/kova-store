@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+   .container{
+     border: 2px solid black;
+   }
+   
+   .navbar{
+     border: 2px solid grey;
+     background-image: url(city.jpg);
+     background-repeat: no-repeat;
+     background-position: center;
+     color: white;
+   }
+
+   form{
+    background-color: #111827;
+    color: white;
+    width: 100%;
+
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+   }
+
+   input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: #1f2937;
+    color: white;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+input:focus {
+    border: 2px solid #3b82f6;
+}
+
+  #u-pass:valid {
+    border-color: #22c55e;
+    background-color: #052e16;
+}
+
+.rules-list {
+    padding-left: 20px;
+    line-height: 2;
+    color: #d1d5db;
+    font-size: 14px;
+}
+
+ button {
+    width: 100%;
+    padding: 12px;
+    background-color: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #6d28d9;
+}
+</style>
+<body>
+    <div class="container">
+         <div class="navbar">
+            <h1>Create Your NeonBeats Account</h1>
+            <p>Protected by Regex Positive Lookheads & quantifiers</p>
+         </div>
+
+         <form>
+            <label for="u-email">Email Address *</label>
+            <input id="u-email" name="email" type="email" required placeholder="rahul@campus.edu">
+
+
+            <label for="u-pass">Strong Password</label>
+            <input id="u-pass"
+            name="Password"
+            type="password"
+            required
+            minlength="4"
+            placeholder="create a strong password">
+
+            <ul>
+                <li>8-16 characters (8,16)</li>
+                <li>1 Lowercase(a-z)</li>
+                <li>1 Symbol(!&@#%)</li>
+                <li>1 Uppercase(A-Z)</li>
+                <li>1 Number (0-9)</li>
+            </ul>
+
+
+            <button type="submit">Create Secure Account</button>
+         </form>
+    </div>
+</body>
+</html>
